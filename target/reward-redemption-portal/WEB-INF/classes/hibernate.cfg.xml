@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- Database dialect -->
+        <property name="hibernate.dialect">org.hibernate.dialect.PostgreSQL95Dialect</property>
+
+        <!-- Connection pool: managed by Spring's LocalSessionFactoryBean via the
+             dataSource bean in applicationContext.xml. No c3p0 provider needed here. -->
+        <property name="hibernate.c3p0.min_size">5</property>
+        <property name="hibernate.c3p0.max_size">20</property>
+        <property name="hibernate.c3p0.timeout">300</property>
+        <property name="hibernate.c3p0.max_statements">50</property>
+        <property name="hibernate.c3p0.idle_test_period">3000</property>
+
+        <!-- Schema management: validate in production, update during development -->
+        <property name="hibernate.hbm2ddl.auto">validate</property>
+
+        <!-- SQL logging (disable in production) -->
+        <property name="hibernate.show_sql">false</property>
+        <property name="hibernate.format_sql">false</property>
+
+        <!-- Use Java 8 date/time types -->
+        <property name="hibernate.jdbc.time_zone">UTC</property>
+
+        <!-- Annotated entity classes -->
+        <mapping class="com.rewardportal.model.BankSystem"/>
+        <mapping class="com.rewardportal.model.User"/>
+        <mapping class="com.rewardportal.model.LoginAttempt"/>
+        <mapping class="com.rewardportal.model.Category"/>
+        <mapping class="com.rewardportal.model.Item"/>
+        <mapping class="com.rewardportal.model.Redemption"/>
+    </session-factory>
+</hibernate-configuration>

@@ -1,0 +1,8 @@
+2026-03-06 20:24:45.651 [http-nio-8080-exec-5] WARN  c.r.s.impl.AuthenticationServiceImpl - Login attempt on locked account: testuser
+2026-03-06 20:27:10.464 [http-nio-8080-exec-9] WARN  c.r.s.impl.AuthenticationServiceImpl - Login attempt on locked account: testuser
+2026-03-06 20:27:42.312 [http-nio-8080-exec-6] WARN  c.r.s.impl.AuthenticationServiceImpl - Login attempt on locked account: testuser
+2026-03-06 20:31:12.399 [http-nio-8080-exec-3] INFO  c.r.s.impl.AuthenticationServiceImpl - Successful login for 'testuser'
+2026-03-06 20:31:12.435 [http-nio-8080-exec-3] INFO  com.rewardportal.action.LoginAction - Shiro session created for user 'testuser'
+2026-03-06 20:39:24.160 [http-nio-8080-exec-9] INFO  c.r.s.impl.AuthenticationServiceImpl - Successful login for 'testuser'
+2026-03-06 20:39:24.193 [http-nio-8080-exec-9] INFO  com.rewardportal.action.LoginAction - Shiro session created for user 'testuser'
+2026-03-06 20:43:41.367 [http-nio-8080-exec-4] INFO  c.r.s.impl.RedemptionServiceImpl - Redemption: user=testuser, item='Amazon $50 Gift Card', txn=TXN_20260306_000001, pointsDeducted=5000.00, newBalance=0.00

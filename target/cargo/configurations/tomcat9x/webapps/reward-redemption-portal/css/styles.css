@@ -1,0 +1,693 @@
+/* ============================================================
+   Reward Redemption Portal – Global Stylesheet
+   Color Scheme:
+     Trust Blue   #0066CC
+     Success Green #28A745
+     Reward Gold  #FFC107
+     Error Red    #DC3545
+     Background   #F8F9FA
+     Text         #212529
+     Border       #DEE2E6
+   ============================================================ */
+
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Roboto+Mono&display=swap');
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    color: #212529;
+    background-color: #F8F9FA;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: #0066CC;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 0.5rem;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+
+.mono, .transaction-id {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.9rem;
+}
+
+/* ============================================================
+   HEADER / NAVIGATION
+   ============================================================ */
+.site-header {
+    background-color: #0066CC;
+    color: #fff;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.site-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-header .logo:hover {
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.site-header .logo-icon {
+    width: 36px;
+    height: 36px;
+    background-color: #FFC107;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #212529;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.site-nav a {
+    color: rgba(255,255,255,0.85);
+    padding: 0.4rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    transition: background-color 0.15s, color 0.15s;
+    text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    background-color: rgba(255,255,255,0.15);
+    color: #fff;
+    text-decoration: none;
+}
+
+/* User dropdown */
+.user-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.points-badge {
+    background-color: #FFC107;
+    color: #212529;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.user-dropdown-toggle {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    padding: 0.35rem 0.75rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Roboto', sans-serif;
+}
+
+.user-dropdown-toggle:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+.user-dropdown-toggle::after {
+    content: '▾';
+    font-size: 0.75rem;
+}
+
+.user-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: #fff;
+    border: 1px solid #DEE2E6;
+    border-radius: 4px;
+    min-width: 160px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    z-index: 200;
+}
+
+.user-dropdown-menu a {
+    display: block;
+    padding: 0.6rem 1rem;
+    color: #212529;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #DEE2E6;
+}
+
+.user-dropdown-menu a:last-child {
+    border-bottom: none;
+}
+
+.user-dropdown-menu a:hover {
+    background-color: #F8F9FA;
+    text-decoration: none;
+}
+
+.user-menu:hover .user-dropdown-menu,
+.user-dropdown-toggle:focus + .user-dropdown-menu {
+    display: block;
+}
+
+/* ============================================================
+   MAIN CONTENT AREA
+   ============================================================ */
+.site-main {
+    flex: 1;
+    padding: 2rem 1.5rem;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 1.5rem;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+    background-color: #212529;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 1rem 1.5rem;
+    font-size: 0.85rem;
+    margin-top: auto;
+}
+
+.site-footer a {
+    color: rgba(255,255,255,0.75);
+}
+
+.site-footer a:hover {
+    color: #fff;
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card {
+    background: #fff;
+    border: 1px solid #DEE2E6;
+    border-radius: 6px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #0066CC;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #DEE2E6;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+/* Item card */
+.item-card {
+    background: #fff;
+    border: 1px solid #DEE2E6;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.15s;
+}
+
+.item-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.item-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    background-color: #F8F9FA;
+}
+
+.item-card-body {
+    padding: 1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.item-card-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.item-card-points {
+    color: #0066CC;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    border-radius: 4px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+    transition: background-color 0.15s, opacity 0.15s;
+    text-decoration: none;
+}
+
+.btn:hover {
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.btn-primary {
+    background-color: #0066CC;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #0055aa;
+    color: #fff;
+}
+
+.btn-success {
+    background-color: #28A745;
+    color: #fff;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+    color: #fff;
+}
+
+.btn-warning {
+    background-color: #FFC107;
+    color: #212529;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+    color: #212529;
+}
+
+.btn-danger {
+    background-color: #DC3545;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    color: #fff;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    color: #fff;
+}
+
+.btn:disabled,
+.btn[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.btn-sm {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+.btn-lg {
+    padding: 0.75rem 2rem;
+    font-size: 1.1rem;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+/* ============================================================
+   FORMS
+   ============================================================ */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+    color: #212529;
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
+    color: #212529;
+    background-color: #fff;
+    border: 1px solid #DEE2E6;
+    border-radius: 4px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    line-height: 1.5;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #0066CC;
+    box-shadow: 0 0 0 3px rgba(0,102,204,0.2);
+}
+
+.form-control.is-invalid {
+    border-color: #DC3545;
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(220,53,69,0.2);
+}
+
+.form-hint {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+}
+
+/* Login form wrapper */
+.form-card {
+    background: #fff;
+    border: 1px solid #DEE2E6;
+    border-radius: 8px;
+    padding: 2rem;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* ============================================================
+   ALERTS / MESSAGES
+   ============================================================ */
+.alert {
+    padding: 0.85rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    border: 1px solid transparent;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+    color: #856404;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+    color: #0c5460;
+}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+table.data-table th {
+    background-color: #0066CC;
+    color: #fff;
+    font-weight: 700;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    white-space: nowrap;
+}
+
+table.data-table td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid #DEE2E6;
+    vertical-align: middle;
+}
+
+table.data-table tbody tr:hover {
+    background-color: #f0f6ff;
+}
+
+table.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ============================================================
+   POINTS BALANCE DISPLAY
+   ============================================================ */
+.balance-card {
+    background: linear-gradient(135deg, #0066CC 0%, #004fa3 100%);
+    color: #fff;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.balance-card .balance-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.85;
+    margin-bottom: 0.5rem;
+}
+
+.balance-card .balance-amount {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #FFC107;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.balance-card .balance-updated {
+    font-size: 0.8rem;
+    opacity: 0.75;
+}
+
+/* ============================================================
+   PAGINATION
+   ============================================================ */
+.pagination {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.pagination a,
+.pagination span {
+    display: inline-block;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #DEE2E6;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: #0066CC;
+    background: #fff;
+    text-decoration: none;
+}
+
+.pagination a:hover {
+    background-color: #f0f6ff;
+    text-decoration: none;
+}
+
+.pagination .current {
+    background-color: #0066CC;
+    color: #fff;
+    border-color: #0066CC;
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.text-center { text-align: center; }
+.text-right  { text-align: right; }
+.text-muted  { color: #6c757d; }
+.text-danger { color: #DC3545; }
+.text-success { color: #28A745; }
+.text-primary { color: #0066CC; }
+.text-gold   { color: #FFC107; }
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+
+.d-flex { display: flex; }
+.align-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-1 { gap: 0.5rem; }
+.gap-2 { gap: 1rem; }
+
+/* ============================================================
+   LOGIN PAGE LAYOUT
+   ============================================================ */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #F8F9FA;
+    padding: 2rem 1rem;
+}
+
+.login-page .login-logo {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.login-page .login-logo .logo-icon {
+    width: 56px;
+    height: 56px;
+    background-color: #0066CC;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #FFC107;
+    font-size: 1.5rem;
+    margin: 0 auto 0.75rem;
+}
+
+.login-page h1 {
+    font-size: 1.4rem;
+    color: #212529;
+    text-align: center;
+}
+
+/* ============================================================
+   ERROR PAGES
+   ============================================================ */
+.error-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    flex: 1;
+}
+
+.error-page .error-code {
+    font-size: 6rem;
+    font-weight: 700;
+    color: #DEE2E6;
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.error-page h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+}

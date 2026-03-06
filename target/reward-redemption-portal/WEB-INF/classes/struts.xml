@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+        "http://struts.apache.org/dtds/struts-2.5.dtd">
+<struts>
+
+    <!-- Use Spring as the object factory so Struts actions are Spring beans -->
+    <constant name="struts.objectFactory"              value="spring"/>
+    <constant name="struts.objectFactory.spring.autoWire" value="name"/>
+
+    <!-- Encoding and dev mode -->
+    <constant name="struts.i18n.encoding"              value="UTF-8"/>
+    <constant name="struts.devMode"                    value="false"/>
+
+    <!-- Disable dynamic method invocation for security -->
+    <constant name="struts.enable.DynamicMethodInvocation" value="false"/>
+
+    <!-- Allow clean URLs without .action suffix (e.g. /login instead of /login.action) -->
+    <constant name="struts.action.extension" value=","/>
+
+    <!-- Disable convention plugin class scanning — we use explicit struts.xml mappings.
+         The convention plugin's ASM version is incompatible with Java 11 bytecode. -->
+    <constant name="struts.convention.action.packages" value=""/>
+
+    <!-- ===== Base package ===== -->
+    <package name="default" namespace="/" extends="struts-default">
+
+        <!-- Login action -->
+        <action name="login" class="com.rewardportal.action.LoginAction" method="execute">
+            <!-- Successful authentication → dashboard -->
+            <result name="success" type="redirect">/dashboard</result>
+            <!-- Invalid credentials → back to login form -->
+            <result name="input">/WEB-INF/views/login.jsp</result>
+            <!-- Account locked → back to login form with locked message -->
+            <result name="error">/WEB-INF/views/login.jsp</result>
+        </action>
+
+        <!-- Logout action -->
+        <action name="logout" class="com.rewardportal.action.LogoutAction" method="execute">
+            <!-- After logout → redirect to login page -->
+            <result name="success" type="redirect">/login</result>
+        </action>
+
+        <!-- Dashboard action placeholder (filled in by Requirement 3) -->
+        <action name="dashboard" class="com.rewardportal.action.DashboardAction" method="execute">
+            <result name="success">/WEB-INF/views/dashboard.jsp</result>
+            <!-- Not authenticated → redirect to login -->
+            <result name="login" type="redirect">/login</result>
+        </action>
+
+        <!-- Catalog action (Requirement 4) -->
+        <action name="catalog" class="com.rewardportal.action.CatalogAction" method="execute">
+            <result name="success">/WEB-INF/views/catalog.jsp</result>
+            <result name="login" type="redirect">/login</result>
+        </action>
+
+        <!-- Item detail action (Requirement 5) -->
+        <action name="item" class="com.rewardportal.action.ItemDetailAction" method="execute">
+            <result name="success">/WEB-INF/views/item-detail.jsp</result>
+            <result name="login" type="redirect">/login</result>
+            <result name="notFound">/WEB-INF/views/404.jsp</result>
+        </action>
+
+        <!-- Redemption action (Requirement 6) -->
+        <action name="redeem" class="com.rewardportal.action.RedemptionAction" method="execute">
+            <result name="success">/WEB-INF/views/redemption-confirmation.jsp</result>
+            <result name="confirm">/WEB-INF/views/redemption-confirm.jsp</result>
+            <result name="error">/WEB-INF/views/item-detail.jsp</result>
+            <result name="login" type="redirect">/login</result>
+            <result name="notFound">/WEB-INF/views/404.jsp</result>
+        </action>
+
+        <!-- Redemption confirm page (GET) -->
+        <action name="redeemConfirm" class="com.rewardportal.action.RedemptionAction" method="confirm">
+            <result name="confirm">/WEB-INF/views/redemption-confirm.jsp</result>
+            <result name="login" type="redirect">/login</result>
+            <result name="notFound">/WEB-INF/views/404.jsp</result>
+        </action>
+
+        <!-- Redemption history action (Requirement 7) -->
+        <action name="history" class="com.rewardportal.action.HistoryAction" method="execute">
+            <result name="success">/WEB-INF/views/history.jsp</result>
+            <result name="login" type="redirect">/login</result>
+        </action>
+
+    </package>
+
+</struts>

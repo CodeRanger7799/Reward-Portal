@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+               http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+               http://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/tx
+               http://www.springframework.org/schema/tx/spring-tx.xsd">
+
+    <!-- ===== Component scanning ===== -->
+    <!-- Includes com.rewardportal.security for @Configuration ShiroConfiguration -->
+    <context:component-scan base-package="com.rewardportal"/>
+    <tx:annotation-driven transaction-manager="transactionManager"/>
+
+    <!-- ===== Database properties ===== -->
+    <context:property-placeholder location="classpath:db.properties"/>
+
+    <!-- ===== DataSource (Apache Commons DBCP2 via c3p0 in Hibernate) ===== -->
+    <!-- We expose a simple DriverManagerDataSource here so Spring can manage it.
+         Hibernate's c3p0 pool is configured in hibernate.cfg.xml.
+         For production, replace with a JNDI lookup or a dedicated pool bean. -->
+    <bean id="dataSource"
+          class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+        <property name="driverClassName" value="${db.driver}"/>
+        <property name="url"             value="${db.url}"/>
+        <property name="username"        value="${db.username}"/>
+        <property name="password"        value="${db.password}"/>
+    </bean>
+
+    <!-- ===== Hibernate SessionFactory ===== -->
+    <bean id="sessionFactory"
+          class="org.springframework.orm.hibernate5.LocalSessionFactoryBean">
+        <property name="dataSource"         ref="dataSource"/>
+        <property name="configLocation"     value="classpath:hibernate.cfg.xml"/>
+        <property name="packagesToScan"     value="com.rewardportal.model"/>
+    </bean>
+
+    <!-- ===== Transaction Manager ===== -->
+    <bean id="transactionManager"
+          class="org.springframework.orm.hibernate5.HibernateTransactionManager">
+        <property name="sessionFactory" ref="sessionFactory"/>
+    </bean>
+
+    <!-- ===== Apache Shiro Filter Factory ===== -->
+    <!--
+        ShiroFilterFactoryBean wires the SecurityManager (defined in ShiroConfiguration)
+        with URL-level access rules.
+
+        Filter chain legend:
+          anon        – accessible without authentication
+          authc       – requires authentication (redirects to loginUrl if not)
+          kickout     – enforces single active session per user (custom filter)
+          logout      – Shiro's built-in logout filter
+
+        The "kickout" filter bean is defined in ShiroConfiguration and registered
+        here by name so Shiro picks it up automatically.
+    -->
+    <bean id="shiroFilter"
+          class="org.apache.shiro.spring.web.ShiroFilterFactoryBean">
+        <property name="securityManager" ref="securityManager"/>
+        <property name="loginUrl"        value="/login"/>
+        <property name="successUrl"      value="/dashboard"/>
+        <property name="unauthorizedUrl" value="/login?unauthorized=1"/>
+
+        <!-- Register the custom kickout filter under the name "kickout" -->
+        <property name="filters">
+            <map>
+                <entry key="kickout" value-ref="kickoutSessionControlFilter"/>
+            </map>
+        </property>
+
+        <!-- URL access rules (evaluated top-to-bottom, first match wins) -->
+        <property name="filterChainDefinitions">
+            <value>
+                /login          = anon
+                /logout         = logout
+                /api/**         = anon
+                /static/**      = anon
+                /css/**         = anon
+                /js/**          = anon
+                /images/**      = anon
+                /**             = kickout,authc
+            </value>
+        </property>
+    </bean>
+
+</beans>
