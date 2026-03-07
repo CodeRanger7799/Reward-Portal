@@ -1,0 +1,330 @@
+# Compiled class files
+*.class
+
+# Log files
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Virtual machine crash logs
+hs_err_pid*
+replay_pid*
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Gradle
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+# IntelliJ IDEA
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+.code-workspace
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# Spring Boot
+spring-boot-devtools.properties
+application-local.yml
+application-local.properties
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+*.h2.db
+*.trace.db
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log.*
+log/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~.nib
+local.properties
+
+# Test coverage
+.coverage
+*.cover
+*.py,cover
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+.pytest_cache/
+cover/
+
+# JaCoCo
+jacoco.exec
+jacoco/
+
+# SonarQube
+.sonar/
+.scannerwork/
+
+# Node (if using frontend)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Kubernetes
+*.kubeconfig
+
+# Secrets and credentials
+*.pem
+*.key
+*.crt
+*.p12
+*.jks
+secrets.yml
+credentials.yml
+
+# Generated files
+generated/
+generated-sources/
+generated-test-sources/
+
+# MapStruct generated files (keep in target, ignore if copied elsewhere)
+**/generated-sources/annotations/
+
+# jqwik
+.jqwik-database
+
+# Application specific
+application-secrets.yml
+application-secrets.properties
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Archives
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# Ignore all .properties files except specific ones
+*.properties
+!src/main/resources/application*.properties
+!src/test/resources/application*.properties
+
+# But do ignore sensitive properties
+*-local.properties
+*-secret.properties
+*-secrets.properties
+
+# Ignore all .yml files except specific ones
+*.yml
+!src/main/resources/application*.yml
+!src/test/resources/application*.yml
+!docker-compose.yml
+!.github/**/*.yml
+
+# But do ignore sensitive yml files
+*-local.yml
+*-secret.yml
+*-secrets.yml
+
+# Keep important documentation and config files
+!README.md
+!PROMPTS.md
+!postman-collection.json
+!.gitignore
+!pom.xml
+!Dockerfile
+!.dockerignore
+
+# Ignore IDE-specific run configurations
+.run/
+*.launch
+
+# Ignore OS-specific files
+.Spotlight-V100
+.Trashes
+
+# Ignore package manager lock files (if using npm/yarn for frontend)
+package-lock.json
+yarn.lock
+
+# Ignore build artifacts
+dist/
+build/
+out/
+
+# Ignore local database files
+*.mv.db
+*.trace.db
+
+# Ignore local development files
+dev-notes.md
+TODO.md
+scratch.md
+
+# Ignore generated API documentation
+api-docs/
+swagger-ui/
+
+# Ignore local scripts
+local-*.sh
+local-*.bat
+
+# Ignore profiling data
+*.hprof
+*.prof
+
+# Ignore heap dumps
+*.hprof
+heapdump.*
+
+# Ignore Spring Boot Actuator sensitive endpoints data
+actuator/
+
+# Ignore local Maven repository (if configured locally)
+.m2/
+
+# Ignore Lombok generated files
+lombok.config
+
+# Ignore local Postman environment files
+*.postman_environment.json
+*-local.postman_environment.json
+
+# Ignore local test data
+test-data/
+test-output/
+
+# Ignore local certificates and keys
+certs/
+keys/
+ssl/
+
+# Ignore local configuration overrides
+config-local/
+conf-local/
+
+# Ignore editor backup files
+*~
+\#*\#
+.#*
+
+# Ignore local shell history
+.bash_history
+.zsh_history
+
+# Ignore local git configuration
+.git/config.local

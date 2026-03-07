@@ -1,0 +1,759 @@
+openapi: 3.0.3
+info:
+  title: Reward Portal API
+  description: REST API for Reward Redemption Portal - Spring Boot Migration
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: support@rewardportal.com
+
+servers:
+  - url: http://localhost:8080
+    description: Development server
+  - url: https://api.rewardportal.com
+    description: Production server
+
+tags:
+  - name: Authentication
+    description: User authentication endpoints
+  - name: Catalog
+    description: Category and item browsing endpoints
+  - name: Redemptions
+    description: Item redemption endpoints
+  - name: User Dashboard
+    description: User information and history endpoints
+  - name: Bank Integration
+    description: Bank system integration endpoints
+
+paths:
+  /api/auth/login:
+    post:
+      tags:
+        - Authentication
+      summary: Authenticate user and return JWT token
+      description: Validates user credentials and returns a JWT token for subsequent API requests
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Authentication successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Account locked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/auth/logout:
+    post:
+      tags:
+        - Authentication
+      summary: Logout user
+      description: Invalidate JWT token (client-side token removal)
+      operationId: logout
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Logout successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Logout successful
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/categories:
+    get:
+      tags:
+        - Catalog
+      summary: Retrieve all categories
+      description: Returns all categories ordered by display_order
+      operationId: getCategories
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Categories retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CategoryResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/categories/{categoryId}/items:
+    get:
+      tags:
+        - Catalog
+      summary: Retrieve items for a category
+      description: Returns all available items for the specified category
+      operationId: getItemsByCategory
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: categoryId
+          in: path
+          required: true
+          description: Category ID
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Items retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ItemResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Category not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/items/{itemId}:
+    get:
+      tags:
+        - Catalog
+      summary: Retrieve item details
+      description: Returns detailed information for a specific item
+      operationId: getItemById
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          description: Item ID
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Item retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Item not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/redemptions:
+    post:
+      tags:
+        - Redemptions
+      summary: Redeem an item
+      description: Redeem an item using reward points
+      operationId: redeemItem
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedemptionRequest'
+      responses:
+        '201':
+          description: Redemption successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedemptionResponse'
+        '400':
+          description: Bad request (insufficient points or validation error)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Item not found or not available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Transaction failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/users/me:
+    get:
+      tags:
+        - User Dashboard
+      summary: Get current user information
+      description: Returns information about the authenticated user
+      operationId: getUserInfo
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: User information retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserInfoResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/users/me/redemptions:
+    get:
+      tags:
+        - User Dashboard
+      summary: Get redemption history
+      description: Returns paginated redemption history for the authenticated user
+      operationId: getRedemptionHistory
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          description: Page number (zero-based)
+          schema:
+            type: integer
+            format: int32
+            default: 0
+            minimum: 0
+        - name: size
+          in: query
+          description: Page size
+          schema:
+            type: integer
+            format: int32
+            default: 10
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Redemption history retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedemptionHistoryResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/bank/points:
+    post:
+      tags:
+        - Bank Integration
+      summary: Update user reward points
+      description: Update user reward points from bank system (bank API key required)
+      operationId: updatePoints
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PointsUpdateRequest'
+      responses:
+        '200':
+          description: Points updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PointsUpdateResponse'
+        '400':
+          description: Bad request (negative points or validation error)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: User or bank system not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token obtained from /api/auth/login endpoint
+    
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Bank system API key in format "ApiKey <api-key>"
+
+  schemas:
+    LoginRequest:
+      type: object
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: User's username
+          example: john.doe
+        password:
+          type: string
+          minLength: 1
+          maxLength: 255
+          format: password
+          description: User's password
+          example: SecurePassword123
+
+    LoginResponse:
+      type: object
+      required:
+        - token
+        - userId
+        - username
+        - expiresIn
+      properties:
+        token:
+          type: string
+          description: JWT authentication token
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        userId:
+          type: integer
+          format: int64
+          description: User's unique identifier
+          example: 1
+        username:
+          type: string
+          description: User's username
+          example: john.doe
+        expiresIn:
+          type: integer
+          format: int64
+          description: Token expiration time in seconds
+          example: 1800
+
+    CategoryResponse:
+      type: object
+      required:
+        - id
+        - name
+        - displayOrder
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Category unique identifier
+          example: 1
+        name:
+          type: string
+          maxLength: 100
+          description: Category name
+          example: Electronics
+        description:
+          type: string
+          maxLength: 500
+          description: Category description
+          example: Electronic devices and gadgets
+        displayOrder:
+          type: integer
+          format: int32
+          description: Display order for sorting categories
+          example: 1
+
+    ItemResponse:
+      type: object
+      required:
+        - id
+        - name
+        - pointsRequired
+        - available
+        - category
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Item unique identifier
+          example: 1
+        name:
+          type: string
+          maxLength: 255
+          description: Item name
+          example: Wireless Headphones
+        description:
+          type: string
+          maxLength: 2000
+          description: Item description
+          example: Premium noise-cancelling headphones with 30-hour battery life
+        imageUrl:
+          type: string
+          maxLength: 500
+          format: uri
+          description: URL to item image
+          example: https://example.com/images/headphones.jpg
+        pointsRequired:
+          type: number
+          format: double
+          minimum: 0
+          description: Points required to redeem this item
+          example: 5000.00
+        available:
+          type: boolean
+          description: Whether the item is available for redemption
+          example: true
+        category:
+          $ref: '#/components/schemas/CategorySummary'
+
+    CategorySummary:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Category unique identifier
+          example: 1
+        name:
+          type: string
+          description: Category name
+          example: Electronics
+        description:
+          type: string
+          description: Category description
+          example: Electronic devices and gadgets
+
+    RedemptionRequest:
+      type: object
+      required:
+        - itemId
+      properties:
+        itemId:
+          type: integer
+          format: int64
+          description: ID of the item to redeem
+          example: 1
+
+    RedemptionResponse:
+      type: object
+      required:
+        - id
+        - transactionId
+        - itemId
+        - itemName
+        - pointsDeducted
+        - redeemedAt
+        - remainingPoints
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Redemption record unique identifier
+          example: 123
+        transactionId:
+          type: string
+          maxLength: 30
+          description: Unique transaction identifier
+          example: TXN20240115143022789456
+        itemId:
+          type: integer
+          format: int64
+          description: Redeemed item ID
+          example: 1
+        itemName:
+          type: string
+          description: Redeemed item name
+          example: Wireless Headphones
+        pointsDeducted:
+          type: number
+          format: double
+          description: Points deducted for this redemption
+          example: 5000.00
+        redeemedAt:
+          type: string
+          format: date-time
+          description: Timestamp when redemption occurred
+          example: 2024-01-15T14:30:22.789Z
+        remainingPoints:
+          type: number
+          format: double
+          description: User's remaining points after redemption
+          example: 3500.00
+
+    UserInfoResponse:
+      type: object
+      required:
+        - id
+        - username
+        - rewardPoints
+        - accountLocked
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: User unique identifier
+          example: 1
+        username:
+          type: string
+          description: User's username
+          example: john.doe
+        rewardPoints:
+          type: number
+          format: double
+          description: User's current reward points balance
+          example: 8500.00
+        accountLocked:
+          type: boolean
+          description: Whether the account is locked
+          example: false
+        lastLoginAt:
+          type: string
+          format: date-time
+          description: Timestamp of last successful login
+          example: 2024-01-15T14:30:22.789Z
+        bankName:
+          type: string
+          description: Name of the user's associated bank
+          example: First National Bank
+
+    RedemptionHistoryResponse:
+      type: object
+      required:
+        - content
+        - page
+        - size
+        - totalElements
+        - totalPages
+      properties:
+        content:
+          type: array
+          description: List of redemptions for the current page
+          items:
+            $ref: '#/components/schemas/RedemptionHistoryItem'
+        page:
+          type: integer
+          format: int32
+          description: Current page number (zero-based)
+          example: 0
+        size:
+          type: integer
+          format: int32
+          description: Page size
+          example: 10
+        totalElements:
+          type: integer
+          format: int64
+          description: Total number of redemptions
+          example: 25
+        totalPages:
+          type: integer
+          format: int32
+          description: Total number of pages
+          example: 3
+
+    RedemptionHistoryItem:
+      type: object
+      required:
+        - id
+        - transactionId
+        - itemName
+        - pointsDeducted
+        - redeemedAt
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Redemption record unique identifier
+          example: 123
+        transactionId:
+          type: string
+          description: Unique transaction identifier
+          example: TXN20240115143022789456
+        itemName:
+          type: string
+          description: Redeemed item name
+          example: Wireless Headphones
+        pointsDeducted:
+          type: number
+          format: double
+          description: Points deducted for this redemption
+          example: 5000.00
+        redeemedAt:
+          type: string
+          format: date-time
+          description: Timestamp when redemption occurred
+          example: 2024-01-15T14:30:22.789Z
+
+    PointsUpdateRequest:
+      type: object
+      required:
+        - userId
+        - points
+        - bankSystemId
+      properties:
+        userId:
+          type: integer
+          format: int64
+          description: User ID to update points for
+          example: 1
+        points:
+          type: number
+          format: double
+          minimum: 0
+          description: Points to add to user's balance (must be positive)
+          example: 1000.00
+        bankSystemId:
+          type: integer
+          format: int64
+          description: Bank system identifier
+          example: 1
+
+    PointsUpdateResponse:
+      type: object
+      required:
+        - userId
+        - previousBalance
+        - pointsAdded
+        - newBalance
+        - timestamp
+      properties:
+        userId:
+          type: integer
+          format: int64
+          description: User ID
+          example: 1
+        previousBalance:
+          type: number
+          format: double
+          description: User's points balance before update
+          example: 8500.00
+        pointsAdded:
+          type: number
+          format: double
+          description: Points added in this update
+          example: 1000.00
+        newBalance:
+          type: number
+          format: double
+          description: User's points balance after update
+          example: 9500.00
+        timestamp:
+          type: string
+          format: date-time
+          description: Timestamp of the update
+          example: 2024-01-15T14:30:22.789Z
+
+    ErrorResponse:
+      type: object
+      required:
+        - timestamp
+        - status
+        - error
+        - message
+        - path
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+          description: Timestamp when the error occurred
+          example: 2024-01-15T14:30:22.789Z
+        status:
+          type: integer
+          format: int32
+          description: HTTP status code
+          example: 400
+        error:
+          type: string
+          description: Error type
+          example: Bad Request
+        message:
+          type: string
+          description: Error message
+          example: Insufficient points for redemption
+        path:
+          type: string
+          description: Request URI path
+          example: /api/redemptions
+        fieldErrors:
+          type: object
+          additionalProperties:
+            type: string
+          description: Field-level validation errors (optional)
+          example:
+            username: must not be blank
+            password: must not be blank
