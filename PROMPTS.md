@@ -342,3 +342,312 @@ Potential improvements for future iterations:
 - [jqwik Documentation](https://jqwik.net/docs/current/user-guide.html)
 - [OpenAPI Specification](https://swagger.io/specification/)
 
+
+
+---
+
+## Frontend Development (React + Material-UI)
+
+### Prompt 17: Add .gitignore
+```
+add a .gitignore file
+```
+
+**Context**: Created comprehensive .gitignore covering Java, Maven, IDEs, OS files, 
+secrets, and build artifacts.
+
+---
+
+### Prompt 18: Create React Frontend
+```
+write the Frontend part using React
+```
+
+**Context**: User requested React frontend to replace legacy JSP pages. Initiated 
+discussion about technology choices and approach.
+
+---
+
+### Prompt 19: Technology Stack Selection
+```
+Create React App + Material-UI
+```
+
+**Options Presented**:
+1. Create React App + Material-UI (Selected)
+2. Vite + Material-UI
+3. Next.js + Material-UI
+
+**Context**: User chose Create React App with Material-UI for the frontend build tool 
+and component library.
+
+---
+
+### Prompt 20: Spec-Driven Approach
+```
+Create a spec first
+```
+
+**Options Presented**:
+1. Create a spec first (Selected)
+2. Generate code directly
+
+**Context**: User chose spec-driven approach to systematically plan the React frontend 
+implementation.
+
+---
+
+### Prompt 21: Feature vs Bugfix Selection
+```
+Build a Feature
+```
+
+**Options Presented**:
+1. Build a Feature (Selected)
+2. Fix a Bug
+
+**Context**: Confirmed this is a new feature (React frontend) rather than a bugfix.
+
+---
+
+### Prompt 22: Workflow Selection
+```
+Requirements
+```
+
+**Options Presented**:
+1. Requirements (Selected) - Start with business requirements
+2. Technical Design - Start with technical design
+
+**Context**: User chose Requirements-First workflow to define functional requirements 
+before technical design.
+
+**Feature Name**: react-frontend-material-ui
+
+---
+
+### Prompt 23: Requirements Approval
+```
+looks good
+```
+
+**Context**: Approved the requirements document which included:
+- 20 functional requirements covering authentication, dashboard, catalog, item details, 
+  redemption, history, navigation, error handling, responsive design, accessibility, 
+  and performance
+- ISO-FUNCTIONAL pattern requirement (functional components only, no class components)
+- Material-UI component library
+- React Router v6 for routing
+- Axios for API calls
+
+---
+
+### Prompt 24: Design Approval
+```
+looks good
+```
+
+**Context**: Approved the design document which included:
+- Complete architecture with component hierarchy
+- Detailed component designs for all pages (Login, Dashboard, Catalog, Item Details, 
+  Redemption History)
+- Routing structure with protected routes
+- State management using React Context API and custom hooks
+- API integration layer with Axios configuration
+- Material-UI theme configuration
+- Data flow diagrams for all major flows
+- 86 correctness properties for property-based testing
+- Comprehensive testing strategy
+
+---
+
+### Prompt 25: AS-IS Styling Requirement
+```
+The look and feel of the pages need to be exactly same as AS IS application
+```
+
+**Context**: Critical requirement to match the exact visual design of the legacy 
+Struts 2 application. This prompted:
+- Analysis of legacy JSP files and CSS
+- Documentation of exact color scheme, typography, spacing, shadows
+- Creation of steering files for automatic context inclusion
+- Page-by-page component mapping from JSP to React
+
+**Steering Files Created**:
+1. `.kiro/steering/react-frontend-as-is-styling.md` - Complete styling specifications
+2. `.kiro/steering/react-frontend-ui-mapping.md` - JSP to React component mapping
+
+**Legacy Styling Captured**:
+- Color Scheme: Trust Blue (#0066CC), Success Green (#28A745), Reward Gold (#FFC107), 
+  Error Red (#DC3545)
+- Typography: Roboto font family (400, 700 weights), Roboto Mono for transaction IDs
+- All component styles: header, cards, buttons, forms, tables, alerts
+- Exact spacing, padding, margins, border-radius, shadows
+- Hover and focus states
+- Responsive breakpoints (960px for mobile)
+
+---
+
+## Frontend Spec Status
+
+### Requirements Phase
+- [x] Requirements document created (20 requirements)
+- [x] ISO-FUNCTIONAL pattern specified
+- [x] Technology stack defined (React 18, Material-UI v5, React Router v6)
+
+### Design Phase
+- [x] Architecture design completed
+- [x] Component hierarchy defined
+- [x] Routing structure designed
+- [x] State management approach defined
+- [x] API integration layer designed
+- [x] 86 correctness properties defined
+
+### Tasks Phase
+- [x] Implementation tasks created (20 major tasks, 60+ sub-tasks)
+- [x] AS-IS styling requirements documented
+- [x] JSP to React component mapping completed
+- [x] Steering files created for automatic context inclusion
+
+### Implementation Phase
+- [ ] Ready to start (awaiting user confirmation)
+
+---
+
+## Frontend Key Decisions
+
+### Architecture Decisions
+
+1. **Component Pattern**: ISO-FUNCTIONAL (functional components only)
+   - All components use hooks (useState, useEffect, useContext)
+   - No class components allowed
+   - Custom hooks for reusable logic
+
+2. **State Management**: React Context API + Custom Hooks
+   - AuthContext for authentication state
+   - Custom hooks for API calls (useApi, useDebounce)
+   - Local state for component-specific data
+
+3. **Routing**: React Router v6 with Protected Routes
+   - Public route: /login
+   - Protected routes: /dashboard, /catalog, /items/:id, /redemptions
+   - Automatic redirect to login if not authenticated
+
+4. **Styling Approach**: Material-UI Theme + sx Prop
+   - Custom theme matching legacy colors exactly
+   - Component style overrides for Material-UI components
+   - sx prop for component-specific styling
+
+### Technology Choices
+
+1. **Create React App**: Build tool and development server
+2. **Material-UI v5**: Component library with custom theme
+3. **React Router v6**: Client-side routing
+4. **Axios**: HTTP client with interceptors
+5. **fast-check**: Property-based testing
+
+### Styling Requirements
+
+1. **Exact Color Matching**: All colors match legacy CSS
+   - Primary: #0066CC (Trust Blue)
+   - Success: #28A745 (Success Green)
+   - Warning: #FFC107 (Reward Gold)
+   - Error: #DC3545 (Error Red)
+
+2. **Exact Typography**: Roboto font family
+   - Font weights: 400 (normal), 700 (bold)
+   - Monospace: Roboto Mono for transaction IDs
+
+3. **Exact Spacing**: All padding, margins, gaps match legacy
+   - Card padding: 1.5rem
+   - Button padding: 0.5rem 1.25rem
+   - Grid gap: 1rem
+
+4. **Exact Shadows**: All box-shadows match legacy
+   - Card: 0 1px 3px rgba(0,0,0,0.06)
+   - Card hover: 0 4px 12px rgba(0,0,0,0.1)
+   - Header: 0 2px 4px rgba(0,0,0,0.15)
+
+5. **Exact Border Radius**: All border-radius values match legacy
+   - Buttons/Inputs: 4px
+   - Cards: 6px
+   - Special cards: 8px
+   - Badges: 20px
+
+---
+
+## Frontend Implementation Plan
+
+### Phase 1: Project Setup (Task 1-2)
+- Initialize Create React App
+- Install dependencies (Material-UI, React Router, Axios, fast-check)
+- Create folder structure
+- Configure Material-UI theme with legacy colors
+- Set up ErrorBoundary and App root component
+
+### Phase 2: Core Infrastructure (Task 3-6)
+- Implement API client with Axios interceptors
+- Create authentication context and hooks
+- Implement utility hooks (useDebounce, useApi)
+- Build common UI components (LoadingSpinner, ErrorMessage, ProtectedRoute)
+
+### Phase 3: Authentication (Task 7)
+- Implement LoginPage component
+- Form validation and error handling
+- JWT token storage and management
+
+### Phase 4: Layout and Navigation (Task 8)
+- Create AppBar with logo and navigation
+- Implement NavigationMenu (desktop)
+- Create UserMenu dropdown
+- Implement MobileDrawer (mobile)
+- Build AppLayout wrapper component
+
+### Phase 5: Dashboard (Task 10)
+- Create UserInfoCard
+- Create PointsBalanceCard with gradient
+- Create RecentRedemptionsCard with table
+- Implement DashboardPage with responsive grid
+
+### Phase 6: Catalog (Task 11)
+- Create CategoryTabs sidebar
+- Create SearchBar with debouncing
+- Create ItemCard components
+- Create ItemGrid with responsive columns
+- Implement CatalogPage with two-column layout
+
+### Phase 7: Item Details and Redemption (Task 12)
+- Create ItemImage with lazy loading
+- Create ItemInfo component
+- Create RedemptionDialog confirmation
+- Implement ItemDetailsPage with breadcrumb
+
+### Phase 8: Redemption History (Task 13)
+- Create RedemptionTable with Material-UI Table
+- Implement pagination
+- Create RedemptionHistoryPage
+
+### Phase 9: Polish and Optimization (Task 15-18)
+- Implement responsive design for all breakpoints
+- Add ARIA labels and accessibility features
+- Add error handling and loading states
+- Implement performance optimizations (code splitting, memoization)
+- Create 404 page
+- Finalize routing
+
+### Phase 10: Testing and Documentation (Task 19-20)
+- Write property-based tests (optional)
+- Create README.md
+- Document environment variables
+- Run accessibility audit
+- Run bundle size analysis
+
+---
+
+## Additional Frontend References
+
+- [React Documentation](https://react.dev/)
+- [Material-UI Documentation](https://mui.com/material-ui/getting-started/)
+- [React Router Documentation](https://reactrouter.com/)
+- [Axios Documentation](https://axios-http.com/docs/intro)
+- [fast-check Documentation](https://fast-check.dev/)
